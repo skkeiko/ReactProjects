@@ -1,6 +1,7 @@
 import './App.css' 
 
 import DeepwokenImage from './assets/depwoken.webp'
+import About from './pages/about.jsx'
 
 function App() {
 
