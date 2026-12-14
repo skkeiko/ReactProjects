@@ -1,47 +1,22 @@
-import './App.css' 
-
-import DeepwokenImage from './assets/depwoken.webp'
-import About from './pages/about.jsx'
+import { HashRouter, Routes, Route } from 'react-router-dom'
+import Header from './components/Header'
+import Home from './pages/Home'
+import About from './pages/about'
+import Work from './pages/Work'
+import Resume from './pages/Resume'
 
 function App() {
-
-  const yourName = "Kenji Sakamoto";
-
-  const currentYear = 2026;
-
-  const favoriteColor = "Blue";
-
   return (
-
-    <div>
-
-      <h1>Hello, React!</h1>
-
-      <h2>My name is {yourName}</h2>
-
-      <p>I’m learning React in {currentYear}.</p>
-
-      <p>This is my first React component!</p>
-
-      <ul>
-        <p>My favorite foods are:</p>
-        <li>Curry Rice</li>
-        <li>Rice</li>
-        <li>Pho</li>
-      </ul>
-
-      <ul>
-        <p>My favorite color is:</p>
-        <li>{favoriteColor}</li>
-      </ul>
-
-      <img src={DeepwokenImage} alt="Deepwoken" />
-
-    </div>
-
-  );
-
+    <HashRouter>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/work" element={<Work />} />
+        <Route path="/resume" element={<Resume />} />
+      </Routes>
+    </HashRouter>
+  )
 }
 
-
-export default App;
+export default App
